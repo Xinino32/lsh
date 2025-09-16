@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="surperies">
+    <title>点击一下</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .jump-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(110, 142, 251, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .jump-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(110, 142, 251, 0.6);
+        }
+        
+        .jump-button:active {
+            transform: translateY(1px);
+        }
+        
+        .jump-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #a777e3, #6e8efb);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .jump-button:hover::before {
+            opacity: 1;
+        }
+        
+        .jump-button span {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .icon {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .jump-button:hover .icon {
+            transform: translateX(5px);
+        }
+        
+        .countdown {
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .logo {
+            margin-bottom: 25px;
+        }
+        
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .jump-button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-circle">跳转</div>
+        </div>
+        
+        <h1>欢迎</h1>
+        
+        <p>点一下进入</p >
+        
+        <a href="https://900.cool/org/index.html" class="jump-button" id="jumpBtn">
+            <span>立即进入</span>
+            <span class="icon">→</span>
+        </a >
+        
+        <div class="countdown" id="countdown"></div>
+    </div>
+
+    <script>
+        // 可选：添加倒计时功能
+        const countdownEl = document.getElementById('countdown');
+        const jumpBtn = document.getElementById('jumpBtn');
+        let seconds = 5;
+        
+        // 倒计时功能（可选启用）
+        // startCountdown();
+        
+        function startCountdown() {
+            countdownEl.textContent = `页面将在 ${seconds} 秒后自动跳转...`;
+            
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                countdownEl.textContent = `页面将在 ${seconds} 秒后自动跳转...`;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = jumpBtn.href;
+                }
+            }, 1000);
+        }
+        
+        // 添加点击事件
+        jumpBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 添加按钮点击动画
+            this.style.transform = 'scale(0.95)';
+            
+            // 模拟加载效果
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 300);
+        });
+    </script>
+</body>
+</html>

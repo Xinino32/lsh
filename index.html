@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天天开心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+ body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background-image: url(yr.jpg);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #d64161;
+        } 
+        
+        .container {
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            position: relative;
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            color: #ff4d8d;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(to right, #ff9eb5, #ff4d8d);
+            border-radius: 2px;
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0;
+            animation: float 8s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                top: 100%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                top: -10%;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+        
+        .image-container {
+            margin: 25px auto;
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            border: 6px solid #fff;
+            transition: transform 0.4s;
+        }
+        
+        .image-container:hover {
+            transform: scale(1.03);
+        }
+        
+        #displayed-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        #displayed-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 14px 30px;
+            background: linear-gradient(to right, #ff6b6b, #ff4d8d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .upload-btn:hover {
+            background: linear-gradient(to right, #ff8e8e, #ff6b8b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        #image-upload {
+            display: none;
+        }
+        
+        .message-container {
+            background: linear-gradient(135deg, #fff4f8 0%, #ffe8f2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .message {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.6;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+        
+        .compliment-btn {
+            padding: 14px 30px;
+            background: linear-gradient(to right, #ff9eb5, #ff7aa2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            margin: 15px 5px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 158, 181, 0.4);
+        }
+        
+        .compliment-btn:hover {
+            background: linear-gradient(to right, #ffb3c6, #ff96b4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 158, 181, 0.5);
+        }
+        
+        .counter {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #ff7aa2;
+        }
+        
+        footer {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #ff9eb5;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #ffe0eb;
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff9eb5, #ff4d8d);
+            border-radius: 3px;
+            width: 10%;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .image-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .message {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>surprise</h1>     
+        <input type="file" id="image-upload" accept="image/*">
+        
+        <div class="message-container">
+            <p class="message" id="message">往后翻</p >
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="counter" id="counter">1/10</div>
+        
+        <button class="compliment-btn" onclick="showNextCompliment()">点击</button>
+        
+        <footer>
+             <p><Copyright2025-2026>Copyright&copy;刘思涵All Rights Reserved</Copyright2025-2026></p>
+             <p>个人网站</p>
+        </footer>
+        
+        <div class="hearts" id="hearts-container"></div>
+    </div>
+
+    <script>
+        // 创建漂浮的心形
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // 赞美语数组
+        const compliments = [
+            "霉运全走开，好运全过来",
+            "顺遂无虞，皆得所愿",
+            "你笑起来真好看，像春天的花一样～",
+            "没关系，慢慢来，你已经很优秀了，别太大压力",
+            "你以后的所有考试一定会顺顺利利的",
+            "所求皆如愿，所行化坦途，多喜乐，常安宁",
+            "花会沿路盛开，你以后的路也是",
+            "总有人间一两风，填你十万八千梦",
+            "众里嫣然通一顾，人间颜色如尘土",
+            "你一定会超级幸福的！！！",
+        ];
+        
+        let currentComplimentIndex = 0;
+        
+        // 显示下一条赞美语
+        function showNextCompliment() {
+            // 淡出效果
+            const messageElement = document.getElementById('message');
+            messageElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                currentComplimentIndex = (currentComplimentIndex + 1) % compliments.length;
+                messageElement.textContent = compliments[currentComplimentIndex];
+                
+                // 更新计数器和进度条
+                document.getElementById('counter').textContent = 
+                    `${currentComplimentIndex + 1}/${compliments.length}`;
+                
+                const progressPercent = ((currentComplimentIndex + 1) / compliments.length) * 100;
+                document.getElementById('progress').style.width = `${progressPercent}%`;
+                
+                // 淡入效果
+                messageElement.style.opacity = 1;
+            }, 300);
+        }
+        
+        // 初始化
+        window.onload = function() {
+            createHearts();
+            // 初始化进度条
+            document.getElementById('progress').style.width = 
+                `${((currentComplimentIndex + 1) / compliments.length) * 100}%`;
+        };
+    </script>
+</body>
+</html>
